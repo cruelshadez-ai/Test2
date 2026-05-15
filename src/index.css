@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0ff796;
+  --color-primary-glow: rgba(15, 247, 150, 0.35);
+  --color-primary-inset: rgba(15, 247, 150, 0.6);
+  
+  --color-bg-dark: #091A21;
+  --color-bg-end: #0C1317;
+  --color-bg-card: rgba(9, 26, 33, 0.95);
+  
+  --color-accent: #f4cf67; /* Yellow */
+  --color-reward: #85DDFF; /* Blue */
+  --color-negative: #FF0000; /* Red */
+  
+  --color-text-main: #EAEBEB;
+  --color-border-gaming: rgba(15, 247, 150, 0.15);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-text-main;
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-end) 100%);
+    font-family: var(--font-sans);
+  }
+
+  h2 {
+    @apply bg-black text-white px-4 py-2;
+  }
+}
+
+@layer components {
+  .gaming-card {
+    @apply bg-bg-card border border-border-gaming transition-all duration-300 rounded-sm;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+  
+  .gaming-card:hover {
+    @apply border-primary/40;
+    box-shadow: 0 0 15px var(--color-primary-glow);
+  }
+  
+  .gaming-button {
+    @apply px-4 py-2 bg-black/40 border border-white/10 text-text-main font-black text-[10px] hover:bg-white hover:text-black transition-all duration-300 uppercase tracking-widest rounded-sm;
+  }
+  
+  .gaming-button-primary {
+    @apply px-6 py-2 bg-primary text-black font-black text-[10px] hover:brightness-110 transition-all duration-300 uppercase tracking-widest rounded-sm shadow-lg shadow-primary/20;
+  }
+
+  .nav-item {
+    @apply py-4 px-6 w-full flex items-center gap-4 text-gray-400 hover:text-primary cursor-pointer relative transition-colors duration-300 uppercase text-[10px] font-black tracking-[0.2em] border-l-2 border-transparent;
+  }
+
+  .nav-item-active {
+    @apply text-primary bg-primary/5 border-l-primary;
+    box-shadow: inset 5px 0 15px -5px var(--color-primary-glow);
+  }
+
+  .stat-bar {
+    @apply h-1.5 bg-black/60 rounded-full overflow-hidden border border-white/5;
+  }
+
+  .stat-fill {
+    @apply h-full bg-primary;
+    box-shadow: 0 0 8px var(--color-primary-glow);
+  }
+}
